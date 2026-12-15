@@ -12,15 +12,17 @@ jobs:
           set -eux
           mkdir -p /tmp/extract
           unzip -o MuseMulti-iPad-source.zip -d /tmp/extract
-          find /tmp/extract -type f | sort
           SRC=/tmp/extract
           if [ ! -f "$SRC/project.yml" ]; then
             FOUND=$(find /tmp/extract -name project.yml -print -quit)
             if [ -n "$FOUND" ]; then SRC=$(dirname "$FOUND"); fi
           fi
-          echo "Source root: $SRC"
           cp -a "$SRC"/. .
-          rm -f MuseMulti-iPad-source.zip .github/workflows/unzip.yml
+          echo "===BUILD-IPA-YML-BEGIN==="
+          cat .github/workflows/build-ipa.yml
+          echo "===BUILD-IPA-YML-END==="
+          mv .github/workflows/build-ipa.yml ./build-ipa.yml
+          rm -f MuseMulti-iPad-source.zip
           rm -rf __MACOSX
           find . -name .DS_Store -delete
           find . -path ./.git -prune -o -type f -print | sort
