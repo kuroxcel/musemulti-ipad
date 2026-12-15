@@ -19,7 +19,8 @@ workflows:
             -destination 'generic/platform=iOS' \
             -archivePath build/MuseMulti.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO
+            CODE_SIGNING_REQUIRED=NO \
+            VALIDATE_PRODUCT=NO
       - name: Package unsigned IPA
         script: |
           mkdir -p Payload
