@@ -10,21 +10,20 @@ workflows:
         script: brew install xcodegen
       - name: Generate Xcode project
         script: xcodegen generate
-      - name: Archive unsigned
+      - name: Build unsigned
         script: |
-          xcodebuild archive \
+          xcodebuild build \
             -project MuseMulti.xcodeproj \
             -scheme MuseMulti \
             -configuration Release \
             -destination 'generic/platform=iOS' \
-            -archivePath build/MuseMulti.xcarchive \
+            -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            VALIDATE_PRODUCT=NO
+            CODE_SIGNING_REQUIRED=NO
       - name: Package unsigned IPA
         script: |
           mkdir -p Payload
-          cp -R build/MuseMulti.xcarchive/Products/Applications/MuseMulti.app Payload/
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/MuseMulti.app Payload/
           zip -qry MuseMulti-iPad.ipa Payload
           ls -lh MuseMulti-iPad.ipa
     artifacts:
