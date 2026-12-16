@@ -12,6 +12,12 @@ awet, pindah akun tanpa logout. Tema gelap, sidebar akun di kiri.
 - **Proxy per akun** (Pengaturan Akun → Proxy / VPN Per Akun): HTTP CONNECT
   atau SOCKS5, host + port sendiri per akun, diterapkan lewat
   `WKWebsiteDataStore.proxyConfigurations` (iOS 17+).
+- **Proxy Server Negara** (v1.1.0): tombol Jepang 🇯🇵 / Kanada 🇨🇦 / USA 🇺🇸 /
+  Singapore 🇸🇬 di Pengaturan Akun. Aplikasi mengambil daftar proxy terbaru
+  dari Geonode lalu mengetesnya satu per satu dari iPad (preset statis cepat
+  mati); ketuk proxy hijau yang hidup untuk memakainya. Daftar cadangan
+  tertanam dipakai bila Geonode tidak terjangkau.
+- **App icon** (v1.1.0): logo MuseMulti yang sama dengan Android/Desktop.
 
 ## Soal VPN
 
